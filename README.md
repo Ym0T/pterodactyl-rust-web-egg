@@ -31,6 +31,7 @@
 - [Log Cleaner Module](#log-cleaner-module)
 - [Project Structure](#project-structure)
 - [Notes](#notes)
+- [Contributors](#-contributors)
 - [License](#license)
 
 <br>
@@ -361,6 +362,20 @@ The LogCleaner module automatically cleans up temporary files and old logs on co
 - Use `RUST_LOG` environment variable to control logging verbosity
 - Auto-updates are served from `api.tavuru.de`, which runs the [GitHub Version API](https://github.com/Ym0T/github-version-api). Its source code is public, so you can check exactly what it does
 - For production, consider using pre-compiled binaries instead of `cargo run`
+
+<br>
+
+## 💙 Contributors
+
+A **huge thank you** to everyone who contributes to this project – whether through code, bug reports, feature ideas, testing, or helping others in the issues and discussions. 🙏
+
+<a href="https://github.com/Ym0T/pterodactyl-rust-web-egg/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Ym0T/pterodactyl-rust-web-egg" alt="Contributors" />
+</a>
+
+### Want to contribute?
+
+Contributions are always welcome! Feel free to open an [issue](https://github.com/Ym0T/pterodactyl-rust-web-egg/issues) or submit a [pull request](https://github.com/Ym0T/pterodactyl-rust-web-egg/pulls). ⭐ If this egg is useful to you, consider giving the repo a star!
 
 <br>
 
