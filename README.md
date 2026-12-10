@@ -40,7 +40,7 @@
 
 - 🦀 **Rust Toolchain**: Pre-installed Rust with cargo, clippy, and rustfmt
 - 🔄 **Auto-Update**: Automatically checks for and applies signed updates via the open-source [GitHub Version API](https://github.com/Ym0T/github-version-api)
-- 🌱 **Git Module**: Clones your app on installation and runs `git pull` on every start
+- 🌱 **Git Module**: Clones your app on installation and updates it on every start
 - ⏰ **Cronjob**: Built-in cron engine for scheduled tasks
 - 🔐 **Certbot**: Let's Encrypt certificates via DNS-01 challenge
 - 🧹 **LogCleaner**: Cleans `/tmp` and old logs on startup
@@ -94,7 +94,8 @@ For most production use cases, **stable** is recommended.
 |----------|---------|-------------|
 | `AUTOUPDATE_STATUS` | `1` | Enable auto-update checking |
 | `AUTOUPDATE_FORCE` | `1` | Apply updates automatically (enabled by default) |
-| `GIT_STATUS` | `0` | Run `git pull` in `app/` on every start |
+| `GIT_STATUS` | `0` | Update `app/` from Git on every start |
+| `GIT_RESET` | `0` | `1`: match the remote branch exactly, also after a force push (discards local changes to tracked files) |
 | `CRON_STATUS` | `0` | Enable the cron engine |
 | `CRON_CONFIG_FILE` | `/home/container/crontab` | Path to your crontab |
 | `CERTBOT_STATUS` | `0` | Request a Let's Encrypt certificate on startup |
@@ -220,7 +221,8 @@ The egg includes an intelligent auto-update system that keeps your installation 
 
 - Put your repository URL into `GIT_REPO`. On installation it is cloned into `app/`
 - For private repositories also set `USERNAME` and `ACCESS_TOKEN` (a personal access token), and `GIT_BRANCH` if you don't want the default branch
-- Set `GIT_STATUS` to `1` to run `git pull` in `app/` on every start, before your application is built and started
+- Set `GIT_STATUS` to `1` to update `app/` on every start, before your application is built and started. It follows `GIT_BRANCH` (or the branch that is checked out) and only fast-forwards, it never creates merge commits
+- After a force push the update fails and the server starts with the current code. Set `GIT_RESET` to `1` to always match the remote branch exactly: local commits and changes to tracked files in `app/` are discarded, untracked files like `.env` and `target/` stay
 - Point the startup command at the app folder, for example `cd app && cargo run --release`
 - Reinstalling the server updates `app/` instead of deleting it. If `app/` contains a different repository or files without Git, the installer leaves it untouched and stops with an error
 
@@ -382,3 +384,11 @@ Contributions are always welcome! Feel free to open an [issue](https://github.co
 ## License
 
 [MIT License](https://choosealicense.com/licenses/mit/)
+
+<br>
+
+<div align="center">
+
+Egg by [Ym0T](https://github.com/Ym0T)
+
+</div>
