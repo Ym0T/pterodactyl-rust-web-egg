@@ -67,7 +67,7 @@ For most production use cases, **stable** is recommended.
 
 ## Installation
 
-1. Download the egg file (`pterodactyl-egg-rust-web.json`)
+1. Download the egg file (`egg-rust-web.json`)
 2. In your Pterodactyl panel, navigate to **Nests** in the sidebar
 3. Import the egg under **Import Egg**
 4. Create a new server and select the **Rust Web Application** egg
