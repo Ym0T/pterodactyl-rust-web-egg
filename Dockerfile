@@ -1,7 +1,7 @@
 # Pterodactyl Rust Web Application Egg
 FROM debian:bookworm-slim
 
-LABEL author="Ym0T" maintainer="YmoT@tuta.com"
+LABEL author="Ym0T" maintainer="ym0t@tuta.com"
 LABEL org.opencontainers.image.source="https://github.com/Ym0T/pterodactyl-rust-web-egg"
 LABEL org.opencontainers.image.description="Pterodactyl Egg for running Rust web applications with Cloudflare Tunnel support"
 
