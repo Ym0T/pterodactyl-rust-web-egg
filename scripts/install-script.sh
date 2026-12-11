@@ -23,7 +23,7 @@ find /mnt/server/modules -type f -name "*.sh" -exec chmod +x {} \;
 rm -rf /mnt/server/gtemp
 
 # Create necessary directories
-mkdir -p logs tmp data bin
+mkdir -p logs tmp data bin app
 
 # Clone or update the user repository if GIT_REPO is set
 if [ -z "${GIT_REPO}" ]; then
