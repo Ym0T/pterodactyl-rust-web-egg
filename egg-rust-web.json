@@ -14,7 +14,7 @@
         "ghcr.io\/ym0t\/pterodactyl-rust-web-egg:nightly": "ghcr.io\/ym0t\/pterodactyl-rust-web-egg:nightly"
     },
     "file_denylist": [],
-    "startup": ".\/start-modules.sh && {{STARTUP_CMD}}",
+    "startup": ".\/start-modules.sh && cd app && {{STARTUP_CMD}}",
     "config": {
         "files": "{}",
         "startup": "{\r\n    \"done\": \"target\/release\/\"\r\n}",
@@ -31,9 +31,9 @@
     "variables": [
         {
             "name": "Startup Command",
-            "description": "The command to start your Rust application. It runs in \/home\/container, your code is in app\/ (e.g., cd app && cargo run --release or cd app && .\/target\/release\/myapp)",
+            "description": "The command that starts your Rust application in app\/ (e.g., cargo run --release or .\/target\/release\/myapp). It runs as a single command, shell syntax like && does not work here.",
             "env_variable": "STARTUP_CMD",
-            "default_value": "cd app && cargo run --release",
+            "default_value": "cargo run --release",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|max:255",

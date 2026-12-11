@@ -82,7 +82,7 @@ For most production use cases, **stable** is recommended.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `STARTUP_CMD` | `cd app && cargo run --release` | Command to start your Rust application. It runs in `/home/container`, so it changes into `app/` first |
+| `STARTUP_CMD` | `cargo run --release` | Command that starts your Rust application in `app/`. A single command, shell syntax like `&&` does not work here |
 | `GIT_REPO` | `` | Git repository that gets cloned into `app/` on installation (optional) |
 | `GIT_BRANCH` | `` | Branch to clone and pull, empty for the default branch |
 | `USERNAME` | `` | Git username for private repositories |
@@ -223,7 +223,7 @@ The egg includes an intelligent auto-update system that keeps your installation 
 - For private repositories also set `USERNAME` and `ACCESS_TOKEN` (a personal access token), and `GIT_BRANCH` if you don't want the default branch
 - Set `GIT_STATUS` to `1` to update `app/` on every start, before your application is built and started. It follows `GIT_BRANCH` (or the branch that is checked out) and only fast-forwards, it never creates merge commits
 - After a force push the update fails and the server starts with the current code. Set `GIT_RESET` to `1` to always match the remote branch exactly: local commits and changes to tracked files in `app/` are discarded, untracked files like `.env` and `target/` stay
-- The startup command runs in `/home/container`, so it has to change into `app/` first. The default `cd app && cargo run --release` does that. For a pre-built binary use `cd app && ./target/release/myapp`
+- Your application is started in `app/`, so `cargo run --release` finds the `Cargo.toml` there. For a pre-built binary use `./target/release/myapp`
 - Reinstalling the server updates `app/` instead of deleting it. If `app/` contains a different repository or files without Git, the installer leaves it untouched and stops with an error
 
 <br>
