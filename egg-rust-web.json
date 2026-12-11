@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2026-01-05T00:46:27+01:00",
-    "name": "Rust Web Application",
+    "name": "Pterodactyl Rust Web Egg",
     "author": "ym0t@tuta.com",
     "description": "Pterodactyl Egg for running Rust web applications with Git deployment, cron jobs, Let's Encrypt certificates, Cloudflare Tunnels, signed automatic updates and log management.\r\n\r\nFeatures:\r\n- Pre-installed Rust toolchain (stable\/nightly)\r\n- Git module: clone your app on install and pull it on every start\r\n- Cron jobs with a built-in cron engine\r\n- SSL certificates via Certbot (DNS-01)\r\n- Cloudflare Tunnel support\r\n- Automatic updates with signed manifests\r\n- Log cleanup module",
     "features": null,

@@ -1,4 +1,4 @@
-# Pterodactyl Rust Web Application Egg
+# Pterodactyl Rust Web Egg
 FROM debian:bookworm-slim
 
 LABEL author="Ym0T" maintainer="ym0t@tuta.com"
